@@ -1,0 +1,24 @@
+{
+  "name": "c56-core-week-6",
+  "version": "1.0.0",
+  "author": "overtonee",
+  "description": "",
+  "homepage": "https://github.com/overtonee/c56-core-week-6#readme",
+  "keywords": [],
+  "license": "MIT",
+  "main": "index.js",
+  "type": "module",
+  "devDependencies": {
+    "prettier": "3.10.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/overtonee/c56-core-week-6.git"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2"
+  }
+}
