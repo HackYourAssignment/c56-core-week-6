@@ -1,53 +1,91 @@
-// Place here the file operation functions for loading and saving books
+import * as functions from "./functions/index.js";
 
-function loadBooks() {
-  // TODO: Implement this function
-  // Read from books.json
-  // Handle missing file (create empty array)
-  // Handle invalid JSON (notify user, use empty array)
-  // Use try-catch for error handling
+/**
+ * Loads all books from the books.json file.
+ * If the file is missing or broken, it logs the error and returns an empty list.
+ * @returns {Array} the list of book objects
+ */
+export function loadBooks() {
+  return functions.loadBooks();
 }
 
-function saveBooks(books) {
-  // TODO: Implement this function
-  // Write books array to books.json
-  // Use try-catch for error handling
+/**
+ * Saves the whole list of books to the books.json file,
+ * replacing what was there before.
+ * @param {Array} books - the full list of books to save
+ */
+export function saveBooks(books) {
+  return functions.saveBooks(books);
 }
 
-function addBook(book) {
-  // TODO: Implement this function
+/**
+ * Adds a new book to the list and gives it the next free id.
+ * The book starts as unread unless `read: true` is passed.
+ * Does nothing if a book with the same title and author already exists.
+ * Prints the book it added.
+ * @param {Object} book - the new book: { title, author, genre, read? }
+ * @returns {Object|undefined} the added book, or undefined if it already existed
+ */
+export function addBook(book) {
+  return functions.addBook(book);
 }
 
-function getUnreadBooks() {
-  // TODO: Implement this function using filter()
+/**
+ * Gets all books that have not been read yet, and prints them.
+ * @returns {Array} the unread books
+ */
+export function getUnreadBooks() {
+  return functions.getUnreadBooks();
 }
 
-function getBooksByGenre(genre) {
-  // TODO: Implement this function using filter()
+/**
+ * Gets all books of one genre, for example "Fiction", and prints them.
+ * @param {string} genre - the genre to look for
+ * @returns {Array} the books in that genre (empty if none match)
+ */
+export function getBooksByGenre(genre) {
+  return functions.getBooksByGenre(genre);
 }
 
-function markAsRead(id) {
-  // TODO: Implement this function using map()
+/**
+ * Marks the book with the given id as read, saves the change,
+ * and prints the updated book.
+ * @param {number} id - the id of the book to mark as read
+ * @returns {Object|undefined} the updated book, or undefined if no book has that id
+ */
+export function markAsRead(id) {
+  return functions.markAsRead(id);
 }
 
-function getTotalBooks() {
-  // TODO: Implement this function using length
+/**
+ * Counts how many books are in the list, and prints the number.
+ * @returns {number} the total number of books
+ */
+export function getTotalBooks() {
+  return functions.getTotalBooks();
 }
 
-function hasUnreadBooks() {
-  // TODO: Implement this function using some()
+/**
+ * Checks if there is at least one book that has not been read yet,
+ * and prints a message saying so.
+ * @returns {boolean} true if any book is unread, otherwise false
+ */
+export function hasUnreadBooks() {
+  return functions.hasUnreadBooks();
 }
 
-function printAllBooks() {
-  // TODO: Implement this function
-  // Loop through and display with chalk
-  // Use green for read books, yellow for unread
-  // Use cyan for titles
+/**
+ * Prints every book in the list.
+ * Read books are green, unread books are yellow, and titles are cyan.
+ */
+export function printAllBooks() {
+  return functions.printAllBooks();
 }
 
-function printSummary() {
-  // TODO: Implement this function
-  // Show statistics with chalk
-  // Display total books, read count, unread count
-  // Use bold for stats
+/**
+ * Prints statistics about the list in bold:
+ * total books, how many are read, and how many are unread.
+ */
+export function printSummary() {
+  return functions.printSummary();
 }
