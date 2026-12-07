@@ -8,6 +8,34 @@
 // 4. Add example of filtering by genre or read/unread status
 // 5. Add example of marking a book as read
 
-console.log('📚 MY READING LIST 📚\n');
+console.log("📚 MY READING LIST 📚\n");
 
 // Your implementation here
+const {
+  printAllBooks,
+  printSummary,
+  getUnreadBooks,
+  getBooksByGenre,
+  markAsRead,
+  addBook,
+} = require("./readingList");
+
+printAllBooks();
+printSummary();
+
+console.log("\nUnread books:");
+const unreadBooks = getUnreadBooks();
+for (let i = 0; i < unreadBooks.length; i++) {
+  console.log("- " + unreadBooks[i].title);
+}
+
+console.log("\nSelf-Help books:");
+const selfHelpBooks = getBooksByGenre("Self-Help");
+for (let i = 0; i < selfHelpBooks.length; i++) {
+  console.log("- " + selfHelpBooks[i].title);
+}
+console.log("\nMarking book 1 as read...");
+markAsRead(1);
+
+printAllBooks();
+printSummary();
