@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "id": 1,
+    "title": "The Secret",
+    "author": "Rhonda Byrne",
+    "genre": "Self-Help",
+    "read": true
+  },
+  {
+    "id": 2,
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "genre": "Fiction",
+    "read": true
+  },
+  {
+    "id": 3,
+    "title": "The Subtle Art of Not Giving a F*ck",
+    "author": "Mark Manson",
+    "genre": "Self-Help",
+    "read": false
+  },
+  {
+    "id": 4,
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "genre": "Self-Help",
+    "read": true
+  },
+  {
+    "id": 5,
+    "title": "Man's Search for Meaning",
+    "author": "Viktor E. Frankl",
+    "genre": "Psychology",
+    "read": true
+  },
+  {
+    "id": 6,
+    "title": "Girl, Wash Your Face",
+    "author": "Rachel Hollis",
+    "genre": "Self-Help",
+    "read": false
+  },
+  {
+    "id": 7,
+    "title": "The Power of Now",
+    "author": "Eckhart Tolle",
+    "genre": "Self-Help",
+    "read": false
+  }
+]
