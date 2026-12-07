@@ -18,6 +18,7 @@ const {
   getBooksByGenre,
   markAsRead,
   addBook,
+  hasUnreadBooks,
 } = require("./readingList");
 
 printAllBooks();
@@ -39,3 +40,4 @@ markAsRead(1);
 
 printAllBooks();
 printSummary();
+console.log("\nHas unread books?", hasUnreadBooks());
