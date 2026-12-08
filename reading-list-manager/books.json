@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": 1,
+    "title": "1984",
+    "author": "George Orwell",
+    "genre": "Fiction",
+    "read": false
+  },
+  {
+    "id": 2,
+    "title": "Gone with the Wind",
+    "author": "Margaret Mitchell",
+    "genre": "Historical Fiction",
+    "read": false
+  },
+  {
+    "id": 3,
+    "title": "Jane Eyre",
+    "author": "Charlotte Brontë",
+    "genre": "Classic Fiction",
+    "read": true
+  },
+  {
+    "id": 4,
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupéry",
+    "genre": "Fantasy",
+    "read": false
+  },
+  {
+    "id": 5,
+    "title": "Code: The Hidden Language of Computer Hardware and Software",
+    "author": "Charles Petzold",
+    "genre": "Computer Science",
+    "read": false
+  }
+]
