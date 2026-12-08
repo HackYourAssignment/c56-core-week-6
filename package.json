@@ -1,0 +1,28 @@
+{
+  "name": "c56-core-week-6",
+  "version": "1.0.0",
+  "description": "The week 6 assignment for the HackYourFuture Core program can be found at the following link: https://hub.hackyourfuture.nl/core-program-week-6-assignment",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noJokesCoder/c56-core-week-6.git"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/noJokesCoder/c56-core-week-6/issues"
+  },
+  "homepage": "https://github.com/noJokesCoder/c56-core-week-6#readme",
+  "dependencies": {
+    "chalk": "^6.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}
