@@ -8,6 +8,26 @@
 // 4. Add example of filtering by genre or read/unread status
 // 5. Add example of marking a book as read
 
+const{
+loadBooks,
+printAllBooks,
+printSummary,
+getUnreadBooks,
+getBooksByGenre,
+markAsRead
+}=require('./readingList');
+console.log('\n');
 console.log('📚 MY READING LIST 📚\n');
+markAsRead(1);
+const books = loadBooks();
+printAllBooks();
+printSummary();
 
-// Your implementation here
+console.log('\n📖 Unread Books:');
+const unreadBooks = getUnreadBooks();
+unreadBooks.forEach(book => {
+  console.log(`- ${book.title} by ${book.author} (${book.genre})`);
+});
+console.log('\n📚  Fiction Books:');
+console.log('-------------------');
+console.log(getBooksByGenre('Fiction').map(book => `- ${book.title} by ${book.author}`).join('\n'));
