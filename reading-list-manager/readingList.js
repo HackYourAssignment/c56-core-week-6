@@ -72,15 +72,27 @@ function hasUnreadBooks() {
 }
 
 function printAllBooks() {
-  // TODO: Implement this function
-  // Loop through and display with chalk
-  // Use green for read books, yellow for unread
-  // Use cyan for titles
+  console.log(chalk.bold.cyan('\n📚 MY READING LIST 📚\n'));
+  console.log(chalk.bold('All Books:'));
+  if (books.length === 0) {
+    console.log('No books found.');
+    return;
+  }
+  books.forEach((book, index) => {
+    const status = book.read ? chalk.green('✓ Read') : chalk.yellow('⚠ Unread');
+    console.log(
+      `${index + 1}. ${chalk.cyan(book.title)} by ${book.author} (${book.genre}) ${status}`
+    );
+  });
 }
 
 function printSummary() {
-  // TODO: Implement this function
-  // Show statistics with chalk
-  // Display total books, read count, unread count
-  // Use bold for stats
+  const books = loadBooks();
+  const totalBooks = books.length;
+  const readCount = books.filter(book => book.read === true).length;
+  const unreadCount = books.filter(book => book.read === false).length;
+  console.log(chalk.bold.cyan('\n📊 SUMMARY 📊'));
+  console.log(chalk.bold(`Total Books: ${totalBooks}`));
+  console.log(chalk.green(`Read: ${readCount}`));
+  console.log(chalk.yellow(`Unread: ${unreadCount}`));
 }
