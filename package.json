@@ -4,9 +4,8 @@
   "description": "The week 6 assignment for the HackYourFuture Core program can be found at the following link: https://hub.hackyourfuture.nl/core-program-week-6-assignment",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "reading-list-manager/app.js",
-    "start": "node reading-list-manager/app.js"
+    "start": "node reading-list-manager/app.js",
+    "format": "prettier --write ."
   },
   "repository": {
     "type": "git",
@@ -22,5 +21,8 @@
   "homepage": "https://github.com/doaasalmeen/c56-core-week-6#readme",
   "dependencies": {
     "chalk": "^4.1.2"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
   }
 }
