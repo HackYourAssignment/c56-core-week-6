@@ -38,15 +38,27 @@ function addBook(book) {
 }
 
 function getUnreadBooks() {
-  // TODO: Implement this function using filter()
+  const books = loadBooks();
+  return books.filter(book => book.read === false);
 }
 
 function getBooksByGenre(genre) {
-  // TODO: Implement this function using filter()
+  const books = loadBooks();
+  return books.filter(book => book.genre === genre);
 }
 
 function markAsRead(id) {
-  // TODO: Implement this function using map()
+  try {
+    const books = loadBooks();
+    const book = books.find(book => book.id === id);
+    if (!book) {
+      return;
+    }
+    book.read = true;
+    saveBooks(books);
+  } catch (error) {
+    console.error('Error updating book:', error.message);
+  }
 }
 
 function getTotalBooks() {
