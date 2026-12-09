@@ -1,11 +1,21 @@
 // Place here the file operation functions for loading and saving books
+import fs from 'node:fs';
 
 function loadBooks() {
-  // TODO: Implement this function
-  // Read from books.json
-  // Handle missing file (create empty array)
-  // Handle invalid JSON (notify user, use empty array)
-  // Use try-catch for error handling
+  try {
+    const data = fs.readFileSync('books.JSON', 'utf8');
+    return JSON.parse(data);
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      /*
+       * If the file does not exist,
+       * it should return an empty array
+       */
+      return [];
+    }
+
+    throw error;
+  }
 }
 
 function saveBooks(books) {
