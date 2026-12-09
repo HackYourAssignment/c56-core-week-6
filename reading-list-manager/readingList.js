@@ -19,9 +19,12 @@ function loadBooks() {
 }
 
 function saveBooks(books) {
-  // TODO: Implement this function
-  // Write books array to books.json
-  // Use try-catch for error handling
+  try {
+    const data = JSON.stringify(books, null, 2);
+    fs.writeFileSync('books.json', data, 'utf8');
+  } catch (error) {
+    console.error('Error saving books:', error.message);
+  }
 }
 
 function addBook(book) {
