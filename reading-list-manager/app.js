@@ -1,13 +1,39 @@
-// This is the entrypoint for your application.
-// node app.js
+const chalk = require("chalk");
+const {
+  loadBooks,
+  addBook,
+  getUnreadBooks,
+  getBooksByGenre,
+  markAsRead,
+  hasUnreadBooks,
+  printAllBooks,
+  printSummary
+} = require("./readingList");
 
-// TODO: Implement the main application logic here
-// 1. Load books on startup
-// 2. Display all books
-// 3. Show summary statistics
-// 4. Add example of filtering by genre or read/unread status
-// 5. Add example of marking a book as read
+function run() {
+  console.log(chalk.bold.magenta("\n📚 MY READING LIST 📚"));
+  const books = loadBooks();
+  printAllBooks(books, "All Books:");
+  printSummary();
 
-console.log('📚 MY READING LIST 📚\n');
+  if (hasUnreadBooks()) {
+    printAllBooks(getUnreadBooks(), "Unread Books:");
+  }
+  printAllBooks(getBooksByGenre("History"), "History Books:");
 
-// Your implementation here
+  console.log(chalk.blue("\n+ Adding 'The Alchemist'..."));
+  addBook({
+    title: "The Alchemist",
+    author: "Paulo Coelho",
+    genre: "Fiction",
+    read: false
+  });
+
+  console.log(chalk.blue("✓ Marking book ID 2 as read..."));
+  markAsRead(2);
+
+  printAllBooks(loadBooks(), "Updated Reading List:");
+  printSummary();
+}
+
+run();
