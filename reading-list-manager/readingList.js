@@ -1,13 +1,14 @@
 import fs from 'node:fs';
 import chalk from 'chalk';
+const booksFile = new URL('./books.json', import.meta.url);
 
 export function loadBooks() {
   try {
-    if (!fs.existsSync('books.json')) {
-      fs.writeFileSync('books.json', '[]', 'utf8');
+    if (!fs.existsSync(booksFile)) {
+      fs.writeFileSync(booksFile, '[]', 'utf8');
       return [];
     }
-    const data = fs.readFileSync('books.json', 'utf8');
+    const data = fs.readFileSync(booksFile, 'utf8');
     try {
       const books = JSON.parse(data);
       if (!Array.isArray(books)) {
@@ -28,8 +29,10 @@ export function saveBooks(books) {
   try {
     const data = JSON.stringify(books, null, 2);
     fs.writeFileSync('books.json', data, 'utf8');
+    return true;
   } catch (error) {
     console.error('Error saving books:', error.message);
+    return false;
   }
 }
 
@@ -37,7 +40,7 @@ export function addBook(book) {
   try {
     const books = loadBooks();
     books.push(book);
-    saveBooks(books);
+    return saveBooks(books);
   } catch (error) {
     console.error('Error adding book:', error.message);
   }
@@ -50,7 +53,7 @@ export function getUnreadBooks() {
 
 export function getBooksByGenre(genre) {
   const books = loadBooks();
-  return books.filter(book => book.genre === genre);
+  return books.filter(book => book.genre.toLowerCase() === genre.toLowerCase());
 }
 
 export function markAsRead(id) {
@@ -58,12 +61,18 @@ export function markAsRead(id) {
     const books = loadBooks();
     const book = books.find(book => book.id === id);
     if (!book) {
-      return;
+      console.log('Book not found!');
+      return false;
+    }
+    if (book.read) {
+      console.log('Book is already marked as read!');
+      return false;
     }
     book.read = true;
-    saveBooks(books);
+    return saveBooks(books);
   } catch (error) {
     console.error('Error updating book:', error.message);
+    return false;
   }
 }
 
@@ -78,7 +87,7 @@ export function hasUnreadBooks() {
 }
 
 export function printAllBooks() {
-  console.log(chalk.bold.cyan('\n📚 MY READING LIST 📚\n'));
+  const books = loadBooks();
   console.log(chalk.bold('All Books:'));
   if (books.length === 0) {
     console.log('No books found.');
