@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": 1,
+    "title": "1984",
+    "author": "George Orwell",
+    "genre": "Fiction",
+    "read": true
+  },
+  {
+    "id": 2,
+    "title": "Das Kapital",
+    "author": "Karl Marx",
+    "genre": "Economics",
+    "read": true
+  },
+  {
+    "id": 3,
+    "title": "In Afghanistan's Shadow",
+    "author": "Selig S. Harrison",
+    "genre": "History",
+    "read": true
+  },
+  {
+    "id": 4,
+    "title": "The Notebook",
+    "author": "Nicholas Sparks",
+    "genre": "Romance",
+    "read": false
+  },
+  {
+    "id": 5,
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "genre": "Sci-Fi",
+    "read": false
+  },
+  {
+    "id": 6,
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "genre": "Fiction",
+    "read": false
+  }
+]
