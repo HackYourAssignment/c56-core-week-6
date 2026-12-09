@@ -67,7 +67,8 @@ function getTotalBooks() {
 }
 
 function hasUnreadBooks() {
-  // TODO: Implement this function using some()
+  const books = loadBooks();
+  return books.some(book => book.read === false);
 }
 
 function printAllBooks() {
