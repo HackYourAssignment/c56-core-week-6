@@ -62,7 +62,8 @@ function markAsRead(id) {
 }
 
 function getTotalBooks() {
-  // TODO: Implement this function using length
+  const books = loadBooks();
+  return books.length;
 }
 
 function hasUnreadBooks() {
