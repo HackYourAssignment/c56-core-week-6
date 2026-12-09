@@ -1,53 +1,84 @@
 // Place here the file operation functions for loading and saving books
+const fs = require('fs');
+const chalk = require('chalk');
 
 function loadBooks() {
-  // TODO: Implement this function
-  // Read from books.json
-  // Handle missing file (create empty array)
-  // Handle invalid JSON (notify user, use empty array)
-  // Use try-catch for error handling
+  try {
+    const data = fs.readFileSync('books.json', 'utf8');
+    return JSON.parse(data);
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      return [];
+    }
+    console.log(chalk.red('Invalid JSON in books.json. Using an empty list.'));
+    return [];
+  }
 }
 
 function saveBooks(books) {
-  // TODO: Implement this function
-  // Write books array to books.json
-  // Use try-catch for error handling
+  try {
+    fs.writeFileSync('books.json', JSON.stringify(books));
+  } catch (error) {
+    console.log(chalk.red('Could not save books: ' + error.message));
+  }
 }
 
 function addBook(book) {
-  // TODO: Implement this function
+  const books = loadBooks();
+  books.push(book);
+  saveBooks(books);
 }
-
 function getUnreadBooks() {
-  // TODO: Implement this function using filter()
+   return loadBooks().filter((book) => !book.read);
 }
 
 function getBooksByGenre(genre) {
-  // TODO: Implement this function using filter()
+  return loadBooks().filter((book) => book.genre === genre);
 }
 
 function markAsRead(id) {
-  // TODO: Implement this function using map()
+  const books = loadBooks().map((book) =>
+    book.id === id ? { ...book, read: true } : book
+  );
+  saveBooks(books);
 }
 
 function getTotalBooks() {
-  // TODO: Implement this function using length
+    return loadBooks().length;
 }
 
 function hasUnreadBooks() {
-  // TODO: Implement this function using some()
-}
+  return loadBooks().some((book) => !book.read);}
 
 function printAllBooks() {
-  // TODO: Implement this function
-  // Loop through and display with chalk
-  // Use green for read books, yellow for unread
-  // Use cyan for titles
+  console.log('All Books:');
+  for (const book of loadBooks()) {
+    const status = book.read ? chalk.green('✓ Read') : chalk.yellow('⚠ Unread');
+    console.log(
+      `${book.id}. ${chalk.cyan(book.title)} by ${book.author} (${book.genre}) ${status}`
+    );
+  }
 }
 
 function printSummary() {
-  // TODO: Implement this function
-  // Show statistics with chalk
-  // Display total books, read count, unread count
-  // Use bold for stats
+  const total = getTotalBooks();
+  const unread = getUnreadBooks().length;
+  const read = total - unread;
+  console.log('📊 SUMMARY 📊');
+  console.log(chalk.bold(`Total Books: ${total}`));
+  console.log(chalk.bold(`Read: ${read}`));
+  console.log(chalk.bold(`Unread: ${unread}`));
 }
+
+module.exports = {
+  loadBooks,
+  saveBooks,
+  addBook,
+  getUnreadBooks,
+  getBooksByGenre,
+  markAsRead,
+  getTotalBooks,
+  hasUnreadBooks,
+  printAllBooks,
+  printSummary,
+};
