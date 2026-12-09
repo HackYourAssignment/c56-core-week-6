@@ -28,7 +28,13 @@ function saveBooks(books) {
 }
 
 function addBook(book) {
-  // TODO: Implement this function
+  try {
+    const books = loadBooks();
+    books.push(book);
+    saveBooks(books);
+  } catch (error) {
+    console.error('Error adding book:', error.message);
+  }
 }
 
 function getUnreadBooks() {
