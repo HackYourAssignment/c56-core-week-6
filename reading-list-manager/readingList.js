@@ -62,13 +62,19 @@ export function getUnreadBooks() {
 }
 
 export function getBooksByGenre(genre) {
+  if (!genre) {
+    console.error('Genre is not provided');
+    return;
+  }
   let books = [];
   try {
     books = loadBooks();
   } catch (err) {
     console.error('Failed to get unread books:', err);
   } finally {
-    return books.filter((book) => book.genre === genre);
+    return books.filter(
+      (book) => book.genre.trim().toLowerCase() === genre.trim().toLowerCase()
+    );
   }
 }
 
@@ -83,8 +89,9 @@ export function markAsRead(id) {
     saveBooks(
       books.map((book) => {
         if (book.id === id) {
-          book.read = true;
+          return { ...book, read: true };
         }
+        return book;
       })
     );
   } catch (err) {
@@ -144,15 +151,15 @@ export function printSummary() {
     const unread = getUnreadBooks();
     const read = total.length - unread.length;
 
-    if (!books.length) {
+    if (!total.length) {
       console.log(chalk.blueBright('Your library is currently empty...'));
       console.log(chalk.blueBright('The statistics is unavailable...'));
       return;
     }
 
-    console.log(`Total books: ${chalk.bold(total)}`);
+    console.log(`Total books: ${chalk.bold(total.length)}`);
     console.log(`Read: ${chalk.bold(read)}`);
-    console.log(`Unread: ${chalk.bold(unread)}`);
+    console.log(`Unread: ${chalk.bold(unread.length)}`);
   } catch (err) {
     console.error('Failed to print books:', err);
   }
