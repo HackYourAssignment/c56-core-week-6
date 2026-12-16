@@ -2,9 +2,9 @@
   "name": "c56-core-week-6",
   "version": "1.0.0",
   "description": "The week 6 assignment for the HackYourFuture Core program can be found at the following link: https://hub.hackyourfuture.nl/core-program-week-6-assignment",
-  "main": "index.js",
+  "main": "reading-list-manager/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run"
   },
   "repository": {
     "type": "git",
@@ -13,12 +13,15 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/ElevenEight118/c56-core-week-6/issues"
   },
   "homepage": "https://github.com/ElevenEight118/c56-core-week-6#readme",
   "dependencies": {
     "chalk": "^4.1.2"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }
